@@ -34,7 +34,7 @@ window.WEDDING = {
   city: 'Hà Nội',
   // Địa điểm hiện ngay dưới dòng "Hôn lễ được cử hành vào lúc ..." (phần lời mời)
   venue: {
-    room: 'Tại phòng 313',                    // để '' nếu không cần
+    room: 'Tại phòng 339',                    // để '' nếu không cần
     place: 'Trung tâm Hội nghị Quốc gia',
     address: 'Số 1 đường Phạm Hùng, Từ Liêm, Hà Nội',
   },
@@ -109,7 +109,7 @@ window.WEDDING = {
       host: 'Trân trọng kính mời',
       date: '2026-12-06T11:00:00+07:00',
       main: true,                 // thẻ lớn cuối dòng thời gian
-      room: 'Phòng 313',
+      room: 'Phòng 339',
       place: 'Trung tâm Hội nghị Quốc gia',
       address: 'Số 1 đường Phạm Hùng, Từ Liêm, Hà Nội',
       hours: 3,

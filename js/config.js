@@ -113,8 +113,8 @@ window.WEDDING = {
       place: 'Trung tâm Hội nghị Quốc gia',
       address: 'Số 1 đường Phạm Hùng, Từ Liêm, Hà Nội',
       hours: 3,
-      mapUrl: 'https://maps.app.goo.gl/SH6d7z6MhZDLrwjy8',
-      mapCoords: '21.0060568,105.7876365',
+      mapUrl: 'https://maps.app.goo.gl/7Xv2E798dghXFqGb6',
+      mapCoords: '21.0056259,105.787608',
     },
   ],
 

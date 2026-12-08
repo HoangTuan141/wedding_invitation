@@ -1441,3 +1441,10 @@ body:not(.is-opened) .fab { opacity: 0; pointer-events: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal, .hero__in { opacity: 1; transform: none; }
 }
+
+/* Sau ngày cưới (config afterWedding: true): bỏ bản đồ, giờ/địa điểm ở phần xác nhận,
+   và các ô "Bạn sẽ đến dự", "Số người", "Khách của" → form chỉ còn tên + lời chúc */
+.is-after .map,
+.is-after .rsvp__event,
+.is-after #rsvpForm .choice,
+.is-after #rsvpForm .field-row { display: none; }

@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Anh Tuấn &amp; Yến Nhi · Thiệp mời cưới 06.12.2026</title>
-  <meta name="description" content="Trân trọng kính mời bạn đến dự tiệc cưới của chúng mình lúc 11:00, Chủ Nhật 06.12.2026 tại Trung tâm Hội nghị Quốc gia." />
+  <!-- Đang dùng chữ SAU CƯỚI (config afterWedding: true). Bản thiệp mời cũ:
+       tiêu đề "Anh Tuấn &amp; Yến Nhi · Thiệp mời cưới 06.12.2026"
+       mô tả  "Trân trọng kính mời bạn đến dự tiệc cưới của chúng mình lúc 11:00, Chủ Nhật 06.12.2026 tại Trung tâm Hội nghị Quốc gia." -->
+  <title>Anh Tuấn &amp; Yến Nhi · Cảm ơn bạn đã chung vui cùng chúng mình</title>
+  <meta name="description" content="Anh Tuấn &amp; Yến Nhi đã chính thức về chung một nhà. Cảm ơn bạn đã đến chung vui, cùng xem lại kỷ niệm và gửi lời chúc tới vợ chồng mình nhé ♡" />
   <meta name="theme-color" content="#F7F2EC" />
 
   <!-- Ảnh + tiêu đề hiện ra khi gửi link qua Zalo / Messenger / Facebook / Telegram...
@@ -16,8 +19,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Thiệp cưới Anh Tuấn &amp; Yến Nhi" />
   <meta property="og:locale" content="vi_VN" />
-  <meta property="og:title" content="Anh Tuấn &amp; Yến Nhi · Thiệp mời cưới 06.12.2026" />
-  <meta property="og:description" content="Trân trọng kính mời bạn đến dự tiệc cưới của chúng mình lúc 11:00, Chủ Nhật 06.12.2026 tại Trung tâm Hội nghị Quốc gia." />
+  <meta property="og:title" content="Anh Tuấn &amp; Yến Nhi · Cảm ơn bạn đã chung vui cùng chúng mình" />
+  <meta property="og:description" content="Anh Tuấn &amp; Yến Nhi đã chính thức về chung một nhà. Cảm ơn bạn đã đến chung vui, cùng xem lại kỷ niệm và gửi lời chúc tới vợ chồng mình nhé ♡" />
   <meta property="og:image" content="https://hoangtuan141.github.io/wedding_invitation/images/cover/og-preview.jpg" />
   <meta property="og:image:secure_url" content="https://hoangtuan141.github.io/wedding_invitation/images/cover/og-preview.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -25,15 +28,15 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Ảnh cưới Anh Tuấn và Yến Nhi" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Anh Tuấn &amp; Yến Nhi · Thiệp mời cưới 06.12.2026" />
-  <meta name="twitter:description" content="Trân trọng kính mời bạn đến dự tiệc cưới của chúng mình lúc 11:00, Chủ Nhật 06.12.2026 tại Trung tâm Hội nghị Quốc gia." />
+  <meta name="twitter:title" content="Anh Tuấn &amp; Yến Nhi · Cảm ơn bạn đã chung vui cùng chúng mình" />
+  <meta name="twitter:description" content="Anh Tuấn &amp; Yến Nhi đã chính thức về chung một nhà. Cảm ơn bạn đã đến chung vui, cùng xem lại kỷ niệm và gửi lời chúc tới vợ chồng mình nhé ♡" />
   <meta name="twitter:image" content="https://hoangtuan141.github.io/wedding_invitation/images/cover/og-preview.jpg" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
-  <!-- ?v=20: đổi số này mỗi khi sửa CSS/JS để trình duyệt khách không dùng bản cũ trong cache -->
-  <link rel="stylesheet" href="css/style.css?v=20" />
+  <!-- ?v=21: đổi số này mỗi khi sửa CSS/JS để trình duyệt khách không dùng bản cũ trong cache -->
+  <link rel="stylesheet" href="css/style.css?v=21" />
 </head>
 
 <body class="is-locked">
@@ -42,6 +45,7 @@
        0. MÀN HÌNH MỞ THIỆP
        Thêm ?to=Tên khách vào cuối link để hiện lời mời riêng,
        vd: index.html?to=Anh%20Minh%20%26%20Chị%20Lan
+       data-after="..." = câu chữ thay thế khi config afterWedding: true (sau ngày cưới)
        ============================================================= -->
   <div class="opening" id="opening" role="dialog" aria-label="Mở thiệp cưới">
     <!-- 📷 Nền màn hình này dùng lại images/hero-mobile.jpg (tự làm mờ bằng CSS), không cần ảnh riêng -->
@@ -72,13 +76,13 @@
       <p class="opening__date" data-cfg="dateDots">06 · 12 · 2026</p>
 
       <div class="opening__guest" id="guestBox" hidden>
-        <span>Trân trọng kính mời</span>
+        <span data-after="Chân thành cảm ơn">Trân trọng kính mời</span>
         <strong id="guestName"></strong>
       </div>
 
       <button class="btn btn--light btn--pulse" id="openBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        Mở thiệp
+        <span data-after="Xem lại kỷ niệm">Mở thiệp</span>
       </button>
     </div>
   </div>
@@ -93,7 +97,7 @@
       <li><a href="#story">Chuyện tình</a></li>
       <li><a href="#events">Sự kiện</a></li>
       <li><a href="#album">Album</a></li>
-      <li><a href="#rsvp">Xác nhận</a></li>
+      <li><a href="#rsvp" data-after="Lời chúc">Xác nhận</a></li>
       <li><a href="#gift">Mừng cưới</a></li>
     </ul>
   </nav>
@@ -110,7 +114,7 @@
     <div class="hero__shade"></div>
 
     <div class="hero__content">
-      <p class="hero__eyebrow hero__in" style="--d:.5s"><span>A date with love</span></p>
+      <p class="hero__eyebrow hero__in" style="--d:.5s"><span data-after="Just married">A date with love</span></p>
       <h2 class="hero__names hero__in" style="--d:.7s">
         <span data-cfg="groom.short">Anh Tuấn</span><em>&amp;</em><span data-cfg="bride.short">Yến Nhi</span>
       </h2>
@@ -151,7 +155,7 @@
           </div>
         </div>
 
-        <p class="invite__lead reveal">Cùng hai gia đình, <span data-cfg="guestLineWe">chúng mình</span> trân trọng báo tin lễ thành hôn</p>
+        <p class="invite__lead reveal" data-after="Trong niềm vui của hai gia đình, <span data-cfg='guestLineWe'>chúng mình</span> đã chính thức nên duyên vợ chồng">Cùng hai gia đình, <span data-cfg="guestLineWe">chúng mình</span> trân trọng báo tin lễ thành hôn</p>
 
         <div class="invite__couple reveal">
           <div>
@@ -166,7 +170,7 @@
         </div>
 
         <div class="when reveal">
-          <p class="when__label">Hôn lễ được cử hành vào lúc <b data-cfg="time"></b></p>
+          <p class="when__label" data-after="Hôn lễ đã được cử hành vào lúc <b data-cfg='time'></b>">Hôn lễ được cử hành vào lúc <b data-cfg="time"></b></p>
           <div class="when__row">
             <span data-cfg="weekday"></span>
             <strong data-cfg="day"></strong>
@@ -181,7 +185,7 @@
           </p>
         </div>
 
-        <p class="invite__guest reveal" id="inviteGuest" hidden>
+        <p class="invite__guest reveal" id="inviteGuest" hidden data-after="Cảm ơn <strong></strong> đã đến chung vui và gửi những lời chúc tốt đẹp nhất tới <span data-cfg='guestLineWe'>chúng mình</span>.">
           Sự hiện diện của <strong></strong> là niềm vui và vinh hạnh của <span data-cfg="guestLineWe">chúng mình</span>.
         </p>
 
@@ -325,7 +329,7 @@
     <section class="section events" id="events">
       <div class="container">
         <header class="sec-head reveal">
-          <p class="eyebrow">When &amp; Where</p>
+          <p class="eyebrow" data-after="Our Wedding Days">When &amp; Where</p>
           <h2 class="sec-title">Sự kiện <em>cưới</em></h2>
         </header>
 
@@ -386,14 +390,14 @@
     <section class="section rsvp" id="rsvp">
       <div class="container">
         <header class="sec-head reveal">
-          <p class="eyebrow">R.S.V.P</p>
-          <h2 class="sec-title">Xác nhận tham dự <em class="nowrap" data-cfg="rsvpEvent">tiệc cưới</em></h2>
+          <p class="eyebrow" data-after="Wishes">R.S.V.P</p>
+          <h2 class="sec-title" data-after="Gửi <em>lời chúc</em>">Xác nhận tham dự <em class="nowrap" data-cfg="rsvpEvent">tiệc cưới</em></h2>
           <!-- Giờ, ngày lấy từ config.js → date; địa điểm lấy từ config.js → venue -->
           <p class="rsvp__event">
             <span><b data-cfg="time"></b> · <span data-cfg="weekday"></span> <span data-cfg="dateShort"></span></span>
             <span><span data-cfg="venue.room"></span> <span class="nowrap" data-cfg="venue.place"></span></span>
           </p>
-          <p class="sec-sub">Để đón tiếp bạn chu đáo nhất, bạn vui lòng phản hồi trước ngày <b data-cfg="rsvpDeadline"></b> nhé!</p>
+          <p class="sec-sub" data-after="Dù đã đến chung vui hay chưa kịp ghé, mỗi lời chúc của bạn đều là kỷ niệm quý giá với <span data-cfg='guestLineWe'>chúng mình</span> ♡">Để đón tiếp bạn chu đáo nhất, bạn vui lòng phản hồi trước ngày <b data-cfg="rsvpDeadline"></b> nhé!</p>
         </header>
 
         <div class="rsvp__grid">
@@ -434,7 +438,7 @@
               <textarea name="wish" rows="4" maxlength="500" placeholder="Gửi lời chúc tới cô dâu chú rể..."></textarea>
             </label>
 
-            <button class="btn btn--solid btn--block" type="submit">Gửi xác nhận</button>
+            <button class="btn btn--solid btn--block" type="submit" data-after="Gửi lời chúc">Gửi xác nhận</button>
           </form>
 
           <div class="wishes reveal">
@@ -505,7 +509,7 @@
     <div class="thanks__shade"></div>
     <div class="thanks__content reveal">
       <p class="thanks__title">Thank you</p>
-      <p class="thanks__text">Cảm ơn bạn đã dành thời gian quý báu cho chúng mình.<br />Hẹn gặp bạn trong ngày vui nhé!</p>
+      <p class="thanks__text" data-after="Cảm ơn bạn đã đến chung vui cùng vợ chồng mình.<br />Chúng mình chính thức về chung một nhà rồi ♡">Cảm ơn bạn đã dành thời gian quý báu cho chúng mình.<br />Hẹn gặp bạn trong ngày vui nhé!</p>
       <p class="thanks__names"><span data-cfg="groom.short">Anh Tuấn</span> &amp; <span data-cfg="bride.short">Yến Nhi</span></p>
       <p class="thanks__date" data-cfg="dateDots"></p>
       <p class="hashtag" data-cfg="hashtag"></p>
@@ -543,7 +547,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=20"></script>
-  <script src="js/main.js?v=20"></script>
+  <script src="js/config.js?v=21"></script>
+  <script src="js/main.js?v=21"></script>
 </body>
 </html>

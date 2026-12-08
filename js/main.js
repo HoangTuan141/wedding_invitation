@@ -51,6 +51,12 @@
   /* ---------------------------------------------------------------
      1. Đổ dữ liệu từ config vào các thẻ có data-cfg
      --------------------------------------------------------------- */
+  // Sau ngày cưới (config afterWedding: true): thay câu chữ bằng bản ghi ở data-after="...",
+  // làm TRƯỚC khi đổ dữ liệu để các data-cfg bên trong (cách xưng, giờ...) vẫn được điền.
+  const AFTER = !!C.afterWedding;
+  document.documentElement.classList.toggle('is-after', AFTER);
+  if (AFTER) $$('[data-after]').forEach((el) => { el.innerHTML = el.dataset.after; });
+
   const get = (path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), C);
   $$('[data-cfg]').forEach((el) => {
     const v = get(el.dataset.cfg);
@@ -377,7 +383,8 @@
   const tick = () => {
     const diff = target - Date.now();
     if (diff <= 0) {
-      cd.innerHTML = '<p class="countdown__done">Chúng mình đã chính thức về chung một nhà ♡</p>';
+      const we = C.guestLineWe || 'chúng mình';
+      cd.innerHTML = `<p class="countdown__done">${esc(we.charAt(0).toUpperCase() + we.slice(1))} đã chính thức về chung một nhà ♡</p>`;
       clearInterval(cdTimer);
       return false;
     }
@@ -454,7 +461,7 @@
       <li class="tl-ev tl-ev--main">
         <article class="event reveal">
           <div class="event__icon">${ICONS[ev.icon] || ICONS.rings}</div>
-          <p class="event__host">${esc(ev.host)}</p>
+          <p class="event__host">${esc(AFTER ? 'Ngày chung đôi' : ev.host)}</p>
           <h3 class="event__title">${esc(ev.title)}</h3>
           <p class="event__time">${p.time}</p>
           <p class="event__date">${p.weekday}, ${p.short}</p>
@@ -463,10 +470,10 @@
           ${ev.room ? `<p class="event__room">${esc(ev.room)}</p>` : ''}
           <p class="event__place">${esc(ev.place)}</p>
           ${ev.address ? `<p class="event__addr">${esc(ev.address)}</p>` : ''}
-          <div class="event__actions">
+          ${AFTER ? '' : `<div class="event__actions">
             ${ev.directions === false ? '' : `<a class="btn btn--ghost btn--sm" href="${esc(mapLink(ev))}" target="_blank" rel="noopener">${PIN}Chỉ đường</a>`}
             <a class="btn btn--ghost btn--sm" href="${esc(gcalLink(ev))}" target="_blank" rel="noopener">${CAL}Lưu lịch</a>
-          </div>
+          </div>`}
         </article>
       </li>`;
   }).join('');
@@ -475,7 +482,7 @@
   // Có mapCoords (vĩ độ,kinh độ) thì ghim đúng tọa độ, tránh Google đoán sai theo tên địa điểm.
   const mapEvent = C.events.find((e) => e.showMap) || C.events.find((e) => e.main) || C.events[C.events.length - 1];
   const mapQ = mapEvent.mapCoords || mapQuery(mapEvent);
-  $('#mapFrame').src = `https://www.google.com/maps?q=${encodeURIComponent(mapQ)}&z=16&output=embed`;
+  if (!AFTER) $('#mapFrame').src = `https://www.google.com/maps?q=${encodeURIComponent(mapQ)}&z=16&output=embed`;
 
   if (C.dressCode && C.dressCode.length) {
     $('#swatches').innerHTML = C.dressCode.map((c) => `<i style="background:${esc(c)}" title="${esc(c)}"></i>`).join('');
@@ -711,6 +718,8 @@
 
   const form = $('#rsvpForm');
   const guestsSelect = $('[name=guests]', form);
+  const wishInput = $('[name=wish]', form);
+  if (AFTER) wishInput.required = true; // sau cưới: form chỉ còn tên + lời chúc
   $$('[name=attend]', form).forEach((r) => r.addEventListener('change', () => {
     guestsSelect.disabled = $('[name=attend]:checked', form).value !== 'Có';
   }));
@@ -724,6 +733,16 @@
       toast('Bạn vui lòng nhập họ tên nhé');
       $('[name=name]', form).focus();
       return;
+    }
+    if (AFTER) {
+      if (!data.wish) {
+        toast('Bạn viết vài dòng chúc mừng nhé ♡');
+        wishInput.focus();
+        return;
+      }
+      // Ghi vào Sheet: cột "Tham dự" = "Lời chúc", số người = 0 (không lẫn với khách xác nhận trước cưới)
+      data.attend = 'Lời chúc';
+      delete data.guests;
     }
 
     const btn = $('[type=submit]', form);
@@ -744,7 +763,7 @@
       }
       form.reset();
       guestsSelect.disabled = false;
-      toast(data.attend === 'Có' ? 'Cảm ơn bạn! Hẹn gặp bạn trong ngày vui nhé ♡' : 'Cảm ơn lời chúc của bạn rất nhiều ♡');
+      toast(data.attend === 'Có' && !AFTER ?'Cảm ơn bạn! Hẹn gặp bạn trong ngày vui nhé ♡' : 'Cảm ơn lời chúc của bạn rất nhiều ♡');
     } catch {
       toast('Gửi chưa thành công, bạn thử lại giúp mình nhé!');
     } finally {

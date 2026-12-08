@@ -8,6 +8,15 @@
    ===================================================================== */
 
 window.WEDDING = {
+  /* ---------- SAU NGÀY CƯỚI ----------
+     true  → thiệp thành trang CẢM ƠN / KỶ NIỆM: "Chân thành cảm ơn [khách]", nút "Xem lại kỷ niệm",
+             "Just married", bỏ nút Chỉ đường / Lưu lịch / bản đồ, form xác nhận thành "Gửi lời chúc".
+     false → quay lại giao diện THIỆP MỜI như trước.
+     Câu chữ sau cưới ghi ở thuộc tính data-after="..." trong index.html (ngay cạnh câu gốc).
+     ⚠️ Ảnh + tiêu đề xem trước khi gửi Zalo/Messenger là chữ cố định trong index.html,
+        thanh-hon/index.html, tiec-cuoi/index.html → đổi công tắc thì sửa tay cả 3 file đó. */
+  afterWedding: true,
+
   /* ---------- CHÚ RỂ ---------- */
   groom: {
     short: 'Anh Tuấn',                       // Tên gọi ngắn — hiện ở bìa, tiêu đề lớn
@@ -129,7 +138,7 @@ window.WEDDING = {
   },
   gift: 'bride',                         // Hộp mừng cưới hiện tài khoản của ai: 'bride' hoặc 'groom'
   guestSide: 'Nhà gái',                  // Chọn sẵn "Bạn là khách của" trong form xác nhận (link tiệc cưới)
-  guestLineWe: 'chúng mình',             // Cách xưng ở câu "Cùng hai gia đình, ... trân trọng báo tin" và "...niềm vui và vinh hạnh của ..."
+  guestLineWe: 'chúng mình',             // Cách xưng ở phần lời mời, câu cảm ơn khách, đếm ngược... ('chúng mình' / 'chúng tôi')
   rsvpEvent: 'tiệc cưới',               // Phần xác nhận: "Xác nhận tham dự ..." và "Bạn sẽ đến dự ... chứ?"
 
   /* ---------- NHẠC NỀN ----------
